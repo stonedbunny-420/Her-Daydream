@@ -5,7 +5,7 @@ import PageShell from "@/components/layout/PageShell";
 import Card from "@/components/ui/Card";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { JournalEntry, MoodEntry, MOOD_OPTIONS } from "@/types";
-import { getTodayString, getDailyPrompt } from "@/lib/constants";
+import { getTodayString, getDailyPrompt, GUIDED_PROMPT_COLLECTIONS } from "@/lib/constants";
 
 export default function JournalPage() {
   const today = getTodayString();
@@ -18,20 +18,20 @@ export default function JournalPage() {
     null
   );
   const [viewingDate, setViewingDate] = useState(today);
-  const [showArchive, setShowArchive] = useState(false);
+  const [view, setView] = useState<"write" | "archive" | "prompts">("write");
+  const [activePrompt, setActivePrompt] = useState<string | null>(null);
 
   const entry = entries[viewingDate] || {
     date: viewingDate,
     reflection: "",
     gratitude: ["", "", ""],
+    freeWrite: "",
     mood: mood?.mood,
     prompt: getDailyPrompt(),
   };
 
   const isToday = viewingDate === today;
-  const prompt = isToday
-    ? getDailyPrompt()
-    : entry.prompt || getDailyPrompt();
+  const prompt = activePrompt || (isToday ? getDailyPrompt() : entry.prompt || getDailyPrompt());
 
   const updateEntry = (updates: Partial<JournalEntry>) => {
     setEntries((prev) => ({
@@ -46,9 +46,10 @@ export default function JournalPage() {
     updateEntry({ gratitude: newGratitude });
   };
 
-  const moodInfo = MOOD_OPTIONS.find((m) => m.mood === (entry.mood || mood?.mood));
+  const moodInfo = MOOD_OPTIONS.find(
+    (m) => m.mood === (entry.mood || mood?.mood)
+  );
 
-  // Get past entries for archive
   const pastDates = Object.keys(entries)
     .filter((d) => d !== today)
     .sort((a, b) => b.localeCompare(a));
@@ -64,25 +65,52 @@ export default function JournalPage() {
         </p>
       </div>
 
-      {!showArchive ? (
+      {/* View tabs */}
+      <div className="flex gap-2 mb-5">
+        {(
+          [
+            { key: "write", label: "Write" },
+            { key: "prompts", label: "Guided Prompts" },
+            { key: "archive", label: "Past Entries" },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => {
+              setView(tab.key);
+              if (tab.key === "write") setViewingDate(today);
+            }}
+            className={`px-3 py-1.5 rounded-card text-xs font-body transition-all ${
+              view === tab.key
+                ? "bg-rose text-cloud"
+                : "bg-cloud text-espresso/50 hover:bg-petal/30"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {view === "write" && (
         <>
           {/* Date indicator */}
           <div className="flex items-center justify-between mb-4">
             <p className="text-sm text-espresso/60 font-body">
               {isToday
                 ? "Today"
-                : new Date(viewingDate + "T12:00:00").toLocaleDateString("en-US", {
-                    weekday: "long",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                : new Date(viewingDate + "T12:00:00").toLocaleDateString(
+                    "en-US",
+                    { weekday: "long", month: "long", day: "numeric" }
+                  )}
             </p>
-            <button
-              onClick={() => setShowArchive(true)}
-              className="text-xs text-rose/60 hover:text-rose font-body transition-colors"
-            >
-              Past entries
-            </button>
+            {!isToday && (
+              <button
+                onClick={() => setViewingDate(today)}
+                className="text-xs text-rose/60 hover:text-rose font-body"
+              >
+                Back to today
+              </button>
+            )}
           </div>
 
           {/* Mood recap */}
@@ -103,16 +131,24 @@ export default function JournalPage() {
           {/* Journal Prompt */}
           <Card className="mb-4 animate-fade-in" style={{ animationDelay: "0.1s" }}>
             <p className="text-xs text-espresso/50 font-body mb-2">
-              Prompt of the Day
+              {activePrompt ? "Guided Prompt" : "Prompt of the Day"}
             </p>
             <p className="font-heading text-base text-espresso italic mb-3">
               &ldquo;{prompt}&rdquo;
             </p>
+            {activePrompt && (
+              <button
+                onClick={() => setActivePrompt(null)}
+                className="text-[10px] text-rose/40 hover:text-rose font-body"
+              >
+                Use daily prompt instead
+              </button>
+            )}
             <textarea
               placeholder="Let your thoughts flow..."
               value={entry.reflection}
               onChange={(e) => updateEntry({ reflection: e.target.value })}
-              className="w-full bg-cream border-none rounded-card px-4 py-3 font-body text-sm text-espresso placeholder:text-rose/30 placeholder:italic focus:ring-2 focus:ring-rose/30 transition-all resize-none min-h-[120px]"
+              className="w-full bg-cream border-none rounded-card px-4 py-3 font-body text-sm text-espresso placeholder:text-rose/30 placeholder:italic focus:ring-2 focus:ring-rose/30 transition-all resize-none min-h-[120px] mt-2"
             />
           </Card>
 
@@ -143,33 +179,59 @@ export default function JournalPage() {
             </div>
           </Card>
 
-          {/* Free space */}
+          {/* Free write */}
           <Card className="mb-4 animate-fade-in" style={{ animationDelay: "0.3s" }}>
             <p className="text-xs text-espresso/50 font-body mb-2">
-              Open Space
+              Free Write
             </p>
             <textarea
-              placeholder="Write freely... this is just for you."
-              className="w-full bg-transparent border-none font-body text-sm text-espresso placeholder:text-rose/30 placeholder:italic focus:outline-none resize-none min-h-[100px]"
+              placeholder="Write freely... this is just for you. No structure, no rules."
+              value={entry.freeWrite || ""}
+              onChange={(e) => updateEntry({ freeWrite: e.target.value })}
+              className="w-full bg-cream border-none rounded-card px-4 py-3 font-body text-sm text-espresso placeholder:text-rose/30 placeholder:italic focus:ring-2 focus:ring-rose/30 resize-none min-h-[100px]"
             />
           </Card>
         </>
-      ) : (
-        /* Archive view */
-        <>
-          <div className="flex items-center justify-between mb-4">
-            <p className="text-sm text-espresso/60 font-body">Past Entries</p>
-            <button
-              onClick={() => {
-                setShowArchive(false);
-                setViewingDate(today);
-              }}
-              className="text-xs text-rose/60 hover:text-rose font-body transition-colors"
-            >
-              Back to today
-            </button>
-          </div>
+      )}
 
+      {view === "prompts" && (
+        /* Guided prompt collections */
+        <div className="space-y-4">
+          <p className="text-sm text-espresso/60 font-body">
+            Choose a collection, pick a prompt, and start writing.
+          </p>
+          {GUIDED_PROMPT_COLLECTIONS.map((collection) => (
+            <Card key={collection.name} className="animate-fade-in">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-xl">{collection.icon}</span>
+                <h3 className="font-heading text-base font-semibold text-espresso">
+                  {collection.name}
+                </h3>
+              </div>
+              <div className="space-y-2">
+                {collection.prompts.map((p, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      setActivePrompt(p);
+                      setView("write");
+                      setViewingDate(today);
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-card hover:bg-petal/20 transition-all group"
+                  >
+                    <p className="text-sm font-body text-espresso/70 italic group-hover:text-espresso">
+                      &ldquo;{p}&rdquo;
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {view === "archive" && (
+        <>
           {pastDates.length === 0 ? (
             <Card>
               <p className="text-sm text-espresso/40 italic font-body text-center">
@@ -186,24 +248,29 @@ export default function JournalPage() {
                     key={date}
                     onClick={() => {
                       setViewingDate(date);
-                      setShowArchive(false);
+                      setView("write");
                     }}
                     className="w-full text-left"
                   >
                     <Card className="hover:shadow-lifted transition-shadow">
                       <div className="flex items-center justify-between">
                         <p className="text-xs text-espresso/50 font-body">
-                          {new Date(date + "T12:00:00").toLocaleDateString("en-US", {
-                            weekday: "short",
-                            month: "short",
-                            day: "numeric",
-                          })}
+                          {new Date(date + "T12:00:00").toLocaleDateString(
+                            "en-US",
+                            { weekday: "short", month: "short", day: "numeric" }
+                          )}
                         </p>
                         {mInfo && <span>{mInfo.icon}</span>}
                       </div>
                       {e.reflection && (
                         <p className="text-sm text-espresso/70 font-body mt-1 line-clamp-2">
                           {e.reflection}
+                        </p>
+                      )}
+                      {e.gratitude?.filter(Boolean).length > 0 && (
+                        <p className="text-xs text-espresso/40 font-body mt-1">
+                          🌷 {e.gratitude.filter(Boolean).length} gratitude
+                          {e.gratitude.filter(Boolean).length !== 1 ? "s" : ""}
                         </p>
                       )}
                     </Card>

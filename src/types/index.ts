@@ -8,13 +8,26 @@ export type Priority = "gentle" | "would-love-to" | "truly-important";
 
 export type TimeOfDay = "morning" | "afternoon" | "evening";
 
+export type ResetMode = "normal" | "overwhelmed" | "low-energy" | "reset";
+
+export type BookStatus = "to-read" | "reading" | "finished";
+
+export type WatchStatus = "watchlist" | "watching" | "watched";
+
+export type CleaningFrequency = "daily" | "weekly" | "monthly";
+
+export type AssignmentStatus = "not-started" | "in-progress" | "completed";
+
 export interface User {
   name: string;
+  email: string;
   onboarded: boolean;
   theme: Theme;
   spaces: PlanningSpace[];
   morningTime: string;
   eveningTime: string;
+  resetMode: ResetMode;
+  isPremium: boolean;
 }
 
 export interface PlanningSpace {
@@ -52,6 +65,7 @@ export interface JournalEntry {
   prompt?: string;
   reflection: string;
   gratitude: string[];
+  freeWrite?: string;
   photo?: string;
 }
 
@@ -62,6 +76,70 @@ export interface MoodEntry {
 }
 
 export interface DailyIntention {
+  date: string;
+  text: string;
+}
+
+export interface Book {
+  id: string;
+  title: string;
+  author: string;
+  genre: string;
+  rating: number;
+  status: BookStatus;
+  quotes: string[];
+  reflection: string;
+  dateAdded: string;
+}
+
+export interface MovieShow {
+  id: string;
+  title: string;
+  genre: string;
+  rating: number;
+  status: WatchStatus;
+  isComfortFavorite: boolean;
+  review: string;
+  type: "movie" | "show";
+  dateAdded: string;
+}
+
+export interface ClassInfo {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
+  assignments: Assignment[];
+  notes: string;
+  grade?: string;
+}
+
+export interface Assignment {
+  id: string;
+  title: string;
+  dueDate: string;
+  status: AssignmentStatus;
+  notes?: string;
+}
+
+export interface Goal {
+  id: string;
+  title: string;
+  description: string;
+  progress: number;
+  reflection: string;
+  createdAt: string;
+}
+
+export interface CleaningTask {
+  id: string;
+  title: string;
+  frequency: CleaningFrequency;
+  lastCompleted?: string;
+  completed: boolean;
+}
+
+export interface BrainDump {
   date: string;
   text: string;
 }
@@ -80,4 +158,11 @@ export const MOOD_OPTIONS: { mood: Mood; icon: string; label: string }[] = [
   { mood: "gentle", icon: "🌤", label: "Gentle" },
   { mood: "bright", icon: "☀️", label: "Bright" },
   { mood: "blooming", icon: "🌸", label: "Blooming" },
+];
+
+export const RESET_MODES: { mode: ResetMode; icon: string; label: string; description: string }[] = [
+  { mode: "normal", icon: "☀️", label: "Normal Day", description: "Full dashboard, all features visible" },
+  { mode: "overwhelmed", icon: "🌧", label: "Overwhelmed Day", description: "Simplified view, only essentials" },
+  { mode: "low-energy", icon: "🌙", label: "Low-Energy Day", description: "Minimal tasks, extra gentle" },
+  { mode: "reset", icon: "🌿", label: "Reset Day", description: "Fresh start mode, clean slate feel" },
 ];

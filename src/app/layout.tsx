@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,10 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
@@ -31,6 +29,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-cream text-espresso">
         {children}
+        <Script
+          src="https://js.stripe.com/v3/buy-button.js"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );
