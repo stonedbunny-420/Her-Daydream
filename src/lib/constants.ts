@@ -196,3 +196,119 @@ export function getDailyPrompt(): string {
 export function generateId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
+
+// Garden & Flower Constants
+export const FLOWER_TYPES = [
+  { type: "rose" as const, label: "Rose", icon: "🌹" },
+  { type: "tulip" as const, label: "Tulip", icon: "🌷" },
+  { type: "daisy" as const, label: "Daisy", icon: "🌼" },
+  { type: "sunflower" as const, label: "Sunflower", icon: "🌻" },
+  { type: "lavender" as const, label: "Lavender", icon: "💜" },
+  { type: "cherry" as const, label: "Cherry Blossom", icon: "🌸" },
+];
+
+export const FLOWER_COLORS = [
+  { color: "pink" as const, label: "Rose Pink", hex: "#FFC2D9" },
+  { color: "coral" as const, label: "Coral", hex: "#FFB5A7" },
+  { color: "peach" as const, label: "Peach", hex: "#FFDAB9" },
+  { color: "lilac" as const, label: "Lilac", hex: "#E6D5F2" },
+  { color: "mint" as const, label: "Mint", hex: "#C8E6D5" },
+  { color: "gold" as const, label: "Gold", hex: "#FFE5A0" },
+];
+
+export const FLOWER_STAGES = [
+  { stage: "seed" as const, label: "Seed", days: 0 },
+  { stage: "sprout" as const, label: "Sprout", days: 3 },
+  { stage: "bud" as const, label: "Bud", days: 7 },
+  { stage: "bloom" as const, label: "Bloom", days: 14 },
+  { stage: "full" as const, label: "Full Bloom", days: 21 },
+  { stage: "tree" as const, label: "Tree", days: 30 },
+];
+
+// Note Colors
+export const NOTE_COLORS = [
+  { color: "default" as const, label: "Default", bg: "bg-card", border: "border-border" },
+  { color: "pink" as const, label: "Pink", bg: "bg-pink-50", border: "border-pink-200" },
+  { color: "peach" as const, label: "Peach", bg: "bg-orange-50", border: "border-orange-200" },
+  { color: "mint" as const, label: "Mint", bg: "bg-emerald-50", border: "border-emerald-200" },
+  { color: "lavender" as const, label: "Lavender", bg: "bg-purple-50", border: "border-purple-200" },
+  { color: "cream" as const, label: "Cream", bg: "bg-amber-50", border: "border-amber-200" },
+];
+
+// Vault Categories
+export const DEFAULT_VAULT_CATEGORIES = [
+  "Social Media",
+  "Email",
+  "Banking",
+  "Shopping",
+  "Entertainment",
+  "Work",
+  "Education",
+  "Other",
+];
+
+// Pomodoro Default Settings
+export const DEFAULT_POMODORO_SETTINGS = {
+  focusDuration: 25,
+  shortBreakDuration: 5,
+  longBreakDuration: 15,
+  sessionsUntilLongBreak: 4,
+  autoStartBreaks: false,
+  autoStartFocus: false,
+};
+
+// Quick Links
+export const DEFAULT_QUICK_LINKS = [
+  { id: "rituals", label: "Rituals", href: "/rituals", icon: "Sparkles", color: "petal" },
+  { id: "garden", label: "Garden", href: "/garden", icon: "Flower2", color: "sage" },
+  { id: "planner", label: "Planner", href: "/planner", icon: "Calendar", color: "lavender" },
+  { id: "journal", label: "Journal", href: "/journal", icon: "BookHeart", color: "rose" },
+  { id: "notes", label: "Notes", href: "/notes", icon: "StickyNote", color: "amber" },
+  { id: "pomodoro", label: "Focus", href: "/pomodoro", icon: "Timer", color: "petal" },
+];
+
+// Insight Rules
+export const INSIGHT_RULES = [
+  {
+    id: "streak-3",
+    type: "streak" as const,
+    condition: "streak >= 3",
+    message: "Amazing! You've kept your {ritual} streak for 3 days!",
+    icon: "Flame",
+  },
+  {
+    id: "streak-7",
+    type: "streak" as const,
+    condition: "streak >= 7",
+    message: "One week strong! Your {ritual} habit is blooming!",
+    icon: "Trophy",
+  },
+  {
+    id: "streak-30",
+    type: "milestone" as const,
+    condition: "streak >= 30",
+    message: "Incredible! 30 days of {ritual}. You're unstoppable!",
+    icon: "Crown",
+  },
+  {
+    id: "consistency-high",
+    type: "consistency" as const,
+    condition: "consistency >= 80",
+    message: "Your consistency this week is {percent}%! Keep it up!",
+    icon: "TrendingUp",
+  },
+  {
+    id: "pattern-morning",
+    type: "pattern" as const,
+    condition: "bestTime === morning",
+    message: "You're a morning person! Most rituals completed before noon.",
+    icon: "Sunrise",
+  },
+  {
+    id: "pattern-evening",
+    type: "pattern" as const,
+    condition: "bestTime === evening",
+    message: "Evening rituals suit you best. Keep winding down mindfully!",
+    icon: "Moon",
+  },
+];

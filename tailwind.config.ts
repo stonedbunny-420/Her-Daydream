@@ -9,15 +9,54 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        petal: "#F5D5D5",
-        cream: "#FDF6F0",
-        espresso: "#3E2723",
-        rose: "#D4A5A5",
-        sage: "#C8D5C0",
-        lavender: "#D6CCDF",
+        petal: "#FFC2D9",
+        cream: "#FFFFFF",
+        espresso: "#32211B",
+        rose: "#FFE5EF",
+        sage: "#FFCCE6",
+        lavender: "#F7B0D2",
         cloud: "#FAFAFA",
-        amber: "#E8C07D",
+        amber: "#8B7474",
+        blush: "#FFE5EF",
+        mauve: "#8B7474",
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
       },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       fontFamily: {
         heading: ["'Cormorant Garamond'", "Georgia", "serif"],
         body: ["'DM Sans'", "system-ui", "sans-serif"],

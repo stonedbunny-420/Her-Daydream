@@ -144,6 +144,151 @@ export interface BrainDump {
   text: string;
 }
 
+// Garden & Flower Types
+export type FlowerStage = "seed" | "sprout" | "bud" | "bloom" | "full" | "tree";
+export type FlowerType = "rose" | "tulip" | "daisy" | "sunflower" | "lavender" | "cherry";
+export type FlowerColor = "pink" | "coral" | "peach" | "lilac" | "mint" | "gold";
+
+export interface GardenFlower {
+  id: string;
+  ritualId: string;
+  type: FlowerType;
+  color: FlowerColor;
+  stage: FlowerStage;
+  x: number;
+  y: number;
+  rotation: number;
+  scale: number;
+  plantedDate: string;
+  lastWateredDate: string;
+  isWilting: boolean;
+}
+
+export interface GardenState {
+  flowers: GardenFlower[];
+  lastUpdated: string;
+  totalBlooms: number;
+  currentStreak: number;
+}
+
+// Notes Types
+export type NoteColor = "default" | "pink" | "peach" | "mint" | "lavender" | "cream";
+
+export interface QuickNote {
+  id: string;
+  title: string;
+  content: string;
+  color: NoteColor;
+  isPinned: boolean;
+  createdAt: string;
+  updatedAt: string;
+  folderId?: string;
+}
+
+export interface NoteFolder {
+  id: string;
+  name: string;
+  icon: string;
+  color: NoteColor;
+  createdAt: string;
+}
+
+// Vault Types
+export interface VaultEntry {
+  id: string;
+  title: string;
+  username: string;
+  password: string;
+  url?: string;
+  notes?: string;
+  category: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VaultState {
+  entries: VaultEntry[];
+  masterPasswordHash: string;
+  isLocked: boolean;
+  lastUnlocked?: string;
+  categories: string[];
+}
+
+// Pomodoro Types
+export type PomodoroPhase = "focus" | "shortBreak" | "longBreak";
+
+export interface PomodoroSettings {
+  focusDuration: number;
+  shortBreakDuration: number;
+  longBreakDuration: number;
+  sessionsUntilLongBreak: number;
+  autoStartBreaks: boolean;
+  autoStartFocus: boolean;
+}
+
+export interface PomodoroSession {
+  id: string;
+  date: string;
+  focusMinutes: number;
+  completedSessions: number;
+  linkedRitualId?: string;
+}
+
+export interface PomodoroState {
+  settings: PomodoroSettings;
+  currentPhase: PomodoroPhase;
+  timeRemaining: number;
+  isRunning: boolean;
+  sessionsCompleted: number;
+  todaySessions: PomodoroSession[];
+}
+
+// Insights Types
+export interface InsightRule {
+  id: string;
+  type: "streak" | "consistency" | "pattern" | "milestone";
+  condition: string;
+  message: string;
+  icon: string;
+}
+
+export interface Insight {
+  id: string;
+  ruleId: string;
+  message: string;
+  icon: string;
+  date: string;
+  ritualId?: string;
+  isRead: boolean;
+}
+
+export interface InsightStats {
+  totalCompletions: number;
+  currentStreak: number;
+  longestStreak: number;
+  averagePerWeek: number;
+  bestDay: string;
+  bestTimeOfDay: TimeOfDay;
+  consistency: number;
+}
+
+// Quick Links Types
+export interface QuickLink {
+  id: string;
+  label: string;
+  href: string;
+  icon: string;
+  color: string;
+}
+
+// Extended Ritual Type with flower customization
+export interface RitualWithFlower extends Ritual {
+  flowerType?: FlowerType;
+  flowerColor?: FlowerColor;
+  reminderTime?: string;
+  streakPausedUntil?: string;
+}
+
 export const DEFAULT_SPACES: PlanningSpace[] = [
   { id: "personal", name: "Personal Life", icon: "🌷", color: "petal" },
   { id: "school", name: "School / Studies", icon: "📚", color: "lavender" },

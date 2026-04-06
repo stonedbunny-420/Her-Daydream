@@ -2,15 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #FDF6F0;
-  --foreground: #3E2723;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 20 30% 15%;
+    --card: 340 100% 95%;
+    --card-foreground: 15 15% 40%;
+    --popover: 340 100% 96%;
+    --popover-foreground: 20 30% 15%;
+    --primary: 340 100% 88%;
+    --primary-foreground: 20 30% 15%;
+    --secondary: 0 10% 50%;
+    --secondary-foreground: 20 30% 15%;
+    --muted: 330 100% 90%;
+    --muted-foreground: 20 10% 45%;
+    --accent: 340 100% 88%;
+    --accent-foreground: 20 30% 15%;
+    --destructive: 340 70% 83%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 25 25% 90%;
+    --input: 25 25% 90%;
+    --ring: 340 80% 90%;
+    --radius: 0.75rem;
+    --chart-1: 340 90% 94%;
+    --chart-2: 340 80% 97%;
+    --chart-3: 350 100% 93%;
+    --chart-4: 350 80% 90%;
+    --chart-5: 330 70% 80%;
+    --sidebar-background: 340 90% 94%;
+    --sidebar-foreground: 20 30% 15%;
+    --sidebar-primary: 340 100% 91%;
+    --sidebar-primary-foreground: 20 30% 15%;
+    --sidebar-accent: 0 10% 45%;
+    --sidebar-accent-foreground: 20 30% 15%;
+    --sidebar-border: 340 100% 92%;
+    --sidebar-ring: 350 30% 80%;
+  }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: "DM Sans", system-ui, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
 }
 
 /* Smooth scrolling */
@@ -28,14 +65,14 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4A5A5;
+  background: hsl(340 100% 88%);
   border-radius: 4px;
 }
 
 /* Selection color */
 ::selection {
-  background: #F5D5D5;
-  color: #3E2723;
+  background: hsl(340 100% 92%);
+  color: hsl(20 30% 15%);
 }
 
 /* Bloom animation delays for petals */
@@ -47,21 +84,80 @@ html {
 
 /* Gentle gradient backgrounds */
 .bg-gradient-morning {
-  background: linear-gradient(180deg, #FDF6F0 0%, #F5D5D5 100%);
+  background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(340 100% 95%) 100%);
 }
 
 .bg-gradient-evening {
-  background: linear-gradient(180deg, #D6CCDF 0%, #FDF6F0 100%);
+  background: linear-gradient(180deg, hsl(330 100% 90%) 0%, hsl(0 0% 100%) 100%);
 }
 
 /* Focus styles */
 input:focus, textarea:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(212, 165, 165, 0.3);
+  box-shadow: 0 0 0 2px hsl(340 100% 88% / 0.3);
 }
 
 /* Placeholder styling */
 ::placeholder {
-  color: rgba(212, 165, 165, 0.6);
+  color: hsl(340 100% 88% / 0.6);
   font-style: italic;
+}
+
+/* Garden animations */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes grow {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wilt {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: rotate(15deg) scale(0.9); opacity: 0.5; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.animate-sway {
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-grow {
+  animation: grow 0.6s ease-out forwards;
+}
+
+.animate-wilt {
+  animation: wilt 0.5s ease-in forwards;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Pomodoro timer animations */
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Note card hover effect */
+.note-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px hsl(340 100% 88% / 0.3);
 }
